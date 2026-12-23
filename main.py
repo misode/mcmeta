@@ -768,9 +768,9 @@ def create_commit(version: str | None, date: str | None, push: bool, force: bool
 			subprocess.run(['git', 'tag', '-f', f'{version}-{export}'])
 		if push:
 			if force:
-				subprocess.run(['git', 'push', '-f', '-q', '--tags', 'origin', export_branch])
+				subprocess.run(['git', 'push', '-f', '-q', '--tags', 'origin', export_branch], check=True)
 			else:
-				subprocess.run(['git', 'push', '-q', '--tags', 'origin', export_branch])
+				subprocess.run(['git', 'push', '-q', '--tags', 'origin', export_branch], check=True)
 		os.chdir('..')
 		if version:
 			click.echo(f'🚀 Created commit on {export_branch} branch')
